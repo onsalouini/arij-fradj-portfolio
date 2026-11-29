@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide de mise à jour — Portfolio Arij Fradj</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 16mm 18mm 16mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 10.5pt/1.55 Geist,system-ui,sans-serif;color:#131518}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font:400 24pt/1.05 'Instrument Serif',serif;margin:0 0 10pt;padding-top:4pt;letter-spacing:-.01em}
+h2 .n{font:500 9pt 'JetBrains Mono',monospace;color:#fff;background:#C2461A;border-radius:20pt;padding:3pt 7pt;vertical-align:middle;margin-right:8pt;letter-spacing:.05em}
+h3{font:600 11.5pt/1.3 Geist,sans-serif;margin:16pt 0 6pt}
+p{margin:0 0 7pt}
+ul,ol{margin:0 0 8pt;padding-left:16pt}
+li{margin:0 0 3pt}
+code{font:400 9pt 'JetBrains Mono',monospace;background:#EFEBE2;border-radius:3pt;padding:1pt 4pt}
+pre{font:400 8.6pt/1.5 'JetBrains Mono',monospace;background:#101317;color:#ECE8DF;border-radius:6pt;padding:9pt 11pt;margin:4pt 0 10pt;white-space:pre-wrap;word-break:break-word;break-inside:avoid}
+pre .c{color:#8A8F96}
+pre .k{color:#F08A5D}
+.section{break-before:auto;margin-top:22pt}
+.cover+.section{break-before:page;margin-top:0}
+h2,h3{break-after:avoid}
+h2+p,h3+p,h3+pre{break-before:avoid}
+.no-break{break-inside:avoid}
+.mono{font-family:'JetBrains Mono',monospace;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+.tip,.warn{border-left:3pt solid #C2461A;background:#FBF4EE;padding:7pt 10pt;margin:6pt 0 10pt;border-radius:0 5pt 5pt 0;break-inside:avoid}
+.warn{border-color:#B23A26;background:#FBE9E5}
+.tip b,.warn b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:4pt 0 10pt;font-size:9.5pt;break-inside:avoid}
+th{text-align:left;font:500 8pt 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:#80848A;border-bottom:1pt solid #131518;padding:4pt 6pt}
+td{border-bottom:.6pt solid #DDD8CC;padding:5pt 6pt;vertical-align:top}
+td code{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:24pt;margin-bottom:6pt}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:16pt;height:16pt;border-radius:50%;background:#131518;color:#fff;font:500 8pt/16pt 'JetBrains Mono',monospace;text-align:center}
+/* cover */
+.cover{height:296mm;position:relative;background:#101317;color:#ECE8DF;margin:0;padding:34mm 24mm;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:11mm 11mm}
+.cover .glow{position:absolute;left:-30mm;top:40mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle,rgba(240,138,93,.35),transparent 62%)}
+.cover svg{position:relative;width:62mm;height:62mm}
+.cover .k{position:relative;color:#F08A5D;margin-top:22mm}
+.cover h1{position:relative;font:400 46pt/0.98 'Instrument Serif',serif;margin:6mm 0 6mm;letter-spacing:-.02em}
+.cover h1 em{color:#F08A5D}
+.cover .sub{position:relative;font-size:12.5pt;color:#C9C6BF;max-width:125mm}
+.cover .meta{position:absolute;left:22mm;right:22mm;bottom:22mm;display:flex;justify-content:space-between;border-top:.6pt solid rgba(255,255,255,.2);padding-top:5mm;color:#8A8F96}
+.cover .bar{position:absolute;left:0;right:0;bottom:0;height:3mm;background:linear-gradient(90deg,#C2461A,#F08A5D,#FFE3CF)}
+.toc{columns:2;column-gap:12mm;margin-top:4pt}
+.toc li{break-inside:avoid}
+.map td:first-child{width:34%}
+.foot{color:#80848A;font-size:8.5pt}
+</style>
+</head>
+<body>
+
+<!-- ================= COUVERTURE ================= -->
+<div class="cover">
+  <div class="glow"></div>
+  <svg viewBox="0 0 120 120" fill="none">
+    <circle cx="60" cy="60" r="56" stroke="#F08A5D" stroke-width=".8" opacity=".6"/>
+    <circle cx="60" cy="60" r="50" stroke="#F08A5D" stroke-width="5" stroke-dasharray="1 4.236" opacity=".55"/>
+    <circle cx="60" cy="60" r="44" stroke="#ECE8DF" stroke-width="1" opacity=".35"/>
+    <g stroke="#ECE8DF" stroke-width="5.5" stroke-linecap="square"><path d="M30 88 L49 32 L68 88"/><path d="M76 88 V32 H96"/></g>
+    <path d="M38 64 H90" stroke="#F08A5D" stroke-width="5.5" stroke-linecap="square"/>
+  </svg>
+  <p class="k mono">Guide de mise à jour · 2026</p>
+  <h1>Faire vivre<br>ton <em>portfolio.</em></h1>
+  <p class="sub">De la récupération du projet jusqu'à la mise en ligne : comment ajouter un projet, un stage, une certification ou de nouvelles photos, sans rien casser.</p>
+  <div class="meta mono"><span>Arij Fradj</span><span>arij-fradj-portfolio.vercel.app</span></div>
+  <div class="bar"></div>
+</div>
+
+<!-- ================= SOMMAIRE ================= -->
+<div class="section">
+  <h2>Sommaire</h2>
+  <ol class="toc">
+    <li>Le site en bref</li>
+    <li>Installer les outils (une seule fois)</li>
+    <li>Récupérer le projet (cloner)</li>
+    <li>Voir le site sur ton ordinateur</li>
+    <li>Les fichiers du projet</li>
+    <li>La carte de la page</li>
+    <li>Modifier un texte</li>
+    <li>Ajouter ou changer une photo</li>
+    <li>Flouter les visages des autres</li>
+    <li>Ajouter un projet</li>
+    <li>Ajouter un stage, une formation, une certification</li>
+    <li>Mettre à jour le CV et les coordonnées</li>
+    <li>Les chiffres, le logo et l'image de partage</li>
+    <li>Vérifier avant de publier</li>
+    <li>Publier en ligne</li>
+    <li>Dépannage</li>
+  </ol>
+
+  <h2 style="margin-top:18pt"><span class="n">01</span>Le site en bref</h2>
+  <p>Ton portfolio est un <b>site statique</b> : trois fichiers principaux (<code>index.html</code> pour le contenu, <code>styles.css</code> pour l'apparence, <code>main.js</code> pour les animations), plus les images. Il n'y a ni base de données ni étape de compilation : tu modifies un fichier, tu enregistres, et c'est prêt à publier.</p>
+  <p>Le site est hébergé sur <b>Vercel</b>. Le code est suivi avec <b>Git</b>, et idéalement stocké sur <b>GitHub</b> : chaque fois que tu envoies une modification sur GitHub, Vercel remet le site en ligne tout seul, en une minute environ.</p>
+  <div class="tip"><b>La règle d'or.</b> Une modification à la fois : tu changes, tu regardes en local, tu publies. Si quelque chose casse, Git permet toujours de revenir en arrière (section 16).</div>
+
+  <h2 style="margin-top:14pt"><span class="n">02</span>Installer les outils (une seule fois)</h2>
+  <table>
+    <tr><th>Outil</th><th>À quoi il sert</th><th>Où le trouver</th></tr>
+    <tr><td><b>Git</b></td><td>Récupérer le projet et enregistrer l'historique des modifications</td><td><code>git-scm.com</code></td></tr>
+    <tr><td><b>VS Code</b></td><td>Éditer les fichiers, avec recherche et aperçu</td><td><code>code.visualstudio.com</code></td></tr>
+    <tr><td><b>Node.js</b> (LTS)</td><td>Lancer l'aperçu local et l'outil Vercel</td><td><code>nodejs.org</code></td></tr>
+    <tr><td>Compte <b>GitHub</b></td><td>Stocker le projet en ligne</td><td><code>github.com</code></td></tr>
+    <tr><td>Compte <b>Vercel</b></td><td>Héberger le site (offre gratuite « Hobby »)</td><td><code>vercel.com</code>, connexion avec GitHub</td></tr>
+  </table>
+  <p>Après l'installation de Git, indique ton nom une fois pour toutes, dans un terminal :</p>
+<pre>git config --global user.name "Arij Fradj"
+git config --global user.email "fradj.arij@gmail.com"</pre>
+  <p class="foot">Sous Windows, le terminal le plus simple est celui de VS Code : menu <i>Terminal → Nouveau terminal</i>.</p>
+</div>
+
+<!-- ================= CLONER ================= -->
+<div class="section">
+  <h2><span class="n">03</span>Récupérer le projet (cloner)</h2>
+  <p>Le projet est stocké dans un dépôt GitHub. « Cloner », c'est en télécharger une copie de travail reliée à ce dépôt.</p>
+  <ol class="steps">
+    <li>Le dépôt est <b>privé</b> : <code>github.com/onsalouini/arij-fradj-portfolio</code>. Accepte d'abord l'invitation reçue par e-mail (ou sur <code>github.com/notifications</code>).</li>
+    <li>Dans un terminal, place-toi dans le dossier où ranger le projet, puis clone-le :</li>
+  </ol>
+<pre><span class="c"># dépôt privé : il faut y avoir été invitée (voir encadré ci-dessous)</span>
+cd Desktop
+git clone https://github.com/onsalouini/arij-fradj-portfolio.git
+cd arij-fradj-portfolio
+code .   <span class="c"># ouvre le dossier dans VS Code</span></pre>
+  <div class="tip"><b>Le dépôt appartient pour l'instant au compte <code>onsalouini</code>.</b> Pour y travailler, il faut être ajoutée comme collaboratrice (<i>Settings → Collaborators</i>), ou demander un <b>transfert</b> du dépôt vers ton compte (<i>Settings → Transfer ownership</i>). Pour que le site t'appartienne entièrement, le dépôt et le projet Vercel doivent être sur tes comptes (section 15).</div>
+
+  <h3>Les fois suivantes</h3>
+  <p>Avant chaque séance de modifications, récupère la dernière version :</p>
+<pre>git pull</pre>
+
+  <h2 style="margin-top:16pt"><span class="n">04</span>Voir le site sur ton ordinateur</h2>
+  <p>Ouvrir <code>index.html</code> par double-clic ne suffit pas : la vidéo et certaines animations ont besoin d'un petit serveur. Dans le terminal, à la racine du projet :</p>
+<pre>npx serve .
+<span class="c"># puis ouvre l'adresse affichée, en général http://localhost:3000</span></pre>
+  <p>Variante si Python est installé : <code>python -m http.server 8790</code>, puis <code>http://localhost:8790</code>. Laisse le terminal ouvert pendant que tu travailles et recharge la page (<code>Ctrl + Maj + R</code>) après chaque modification.</p>
+  <div class="tip"><b>Astuce.</b> L'animation du logo AF joue à chaque chargement. Un clic dessus la passe immédiatement.</div>
+</div>
+
+<!-- ================= FICHIERS + CARTE ================= -->
+<div class="section">
+  <h2><span class="n">05</span>Les fichiers du projet</h2>
+  <table class="map">
+    <tr><th>Fichier ou dossier</th><th>Rôle</th></tr>
+    <tr><td><code>index.html</code></td><td>Tout le contenu : textes, liste des projets, stages, compétences, panneau CV. <b>C'est le fichier que tu modifieras le plus.</b></td></tr>
+    <tr><td><code>styles.css</code></td><td>Couleurs, polices, mises en page, effets de lumière. À ne toucher que pour changer l'apparence.</td></tr>
+    <tr><td><code>main.js</code></td><td>Animations, intro du logo, compteurs, démos interactives. Rarement à modifier.</td></tr>
+    <tr><td><code>img/</code></td><td>Toutes les photos et rendus (JPEG).</td></tr>
+    <tr><td><code>video/</code></td><td>La vidéo TSYP (MP4).</td></tr>
+    <tr><td><code>Arij-Fradj-CV.pdf</code></td><td>Le CV téléchargeable.</td></tr>
+    <tr><td><code>logo.svg</code>, <code>favicon.svg</code></td><td>Le logo AF et l'icône d'onglet.</td></tr>
+    <tr><td><code>og.jpg</code></td><td>L'image qui s'affiche quand on partage le lien (1200 × 630).</td></tr>
+    <tr><td><code>vercel.json</code>, <code>.vercelignore</code></td><td>Réglages d'hébergement. <code>.vercelignore</code> liste ce qui n'est pas mis en ligne (ce guide, par exemple).</td></tr>
+    <tr><td><code>docs/</code></td><td>Ce guide et sa source.</td></tr>
+  </table>
+
+  <h2 style="margin-top:14pt"><span class="n">06</span>La carte de la page</h2>
+  <p>Dans <code>index.html</code>, chaque partie commence par un commentaire repère. Avec <code>Ctrl + F</code>, cherche le texte du repère pour y sauter directement.</p>
+  <table class="map">
+    <tr><th>Repère à chercher</th><th>Ce qu'il contient</th></tr>
+    <tr><td><code>INTRO / LOGO</code></td><td>L'écran d'ouverture avec le logo AF</td></tr>
+    <tr><td><code>NAV</code></td><td>La barre de navigation et le bouton « My CV »</td></tr>
+    <tr><td><code>HERO</code></td><td>L'accueil : titre, phrase d'introduction, photo, bandeau de mots-clés</td></tr>
+    <tr><td><code>PROFIL</code></td><td>Le résumé, les compteurs, les domaines visés et la fiche technique</td></tr>
+    <tr><td><code>INDEX PROJETS</code></td><td>La liste numérotée des projets (avec aperçu au survol)</td></tr>
+    <tr><td><code>01 PURSUIT</code> … <code>06 – 08</code></td><td>Une section par projet</td></tr>
+    <tr><td><code>PARCOURS</code></td><td>La frise des stages, la formation, l'engagement (IEEE, Forum ENIM)</td></tr>
+    <tr><td><code>COMPETENCES</code></td><td>Les compétences, les certifications, les langues</td></tr>
+    <tr><td><code>CONTACT</code></td><td>Le titre de contact et les boutons (e-mail, LinkedIn, CV)</td></tr>
+    <tr><td><code>CV OVERLAY</code></td><td>Le panneau CV animé qui s'ouvre sur « My CV »</td></tr>
+  </table>
+  <p>Entre les sections, les <b>bandes animées</b> sont des lignes <code>&lt;div class="band"&gt;</code>. Leurs mots défilent : chaque mot est dans un <code>&lt;span&gt;</code>, répété quatre fois pour que le défilement soit continu. Si tu changes un mot, change ses quatre occurrences (<code>Ctrl + H</code> dans VS Code).</p>
+</div>
+
+<!-- ================= TEXTES + PHOTOS ================= -->
+<div class="section">
+  <h2><span class="n">07</span>Modifier un texte</h2>
+  <p>Le texte visible se trouve entre les balises. Change uniquement ce qui est entre <code>&gt;</code> et <code>&lt;</code> :</p>
+<pre>&lt;p class="big"&gt;<span class="k">Ce texte-là, tu peux le réécrire librement.</span>&lt;/p&gt;</pre>
+  <ul>
+    <li>Ne supprime pas les balises (<code>&lt;p&gt;</code>, <code>&lt;/p&gt;</code>, <code>&lt;span&gt;</code>…) et garde les attributs (<code>class="…"</code>, <code>data-…</code>) : ce sont eux qui déclenchent les animations.</li>
+    <li>Dans un titre, la partie en italique gris ou orange est entre <code>&lt;em&gt;…&lt;/em&gt;</code>.</li>
+    <li>L'apostrophe est autorisée telle quelle ; pour écrire <code>&lt;</code> ou <code>&amp;</code> dans un texte, utilise <code>&amp;lt;</code> et <code>&amp;amp;</code>.</li>
+    <li>Le texte qui change tout seul dans l'accueil (« design in SolidWorks », etc.) est dans <code>data-rotator</code> : un <code>&lt;b&gt;</code> par expression.</li>
+    <li>Le titre de l'onglet et la description pour Google sont tout en haut : <code>&lt;title&gt;</code> et <code>&lt;meta name="description"&gt;</code>.</li>
+  </ul>
+
+  <h2 style="margin-top:14pt"><span class="n">08</span>Ajouter ou changer une photo</h2>
+  <ol class="steps">
+    <li><b>Prépare l'image.</b> 1600 px maximum sur le plus grand côté, en JPEG qualité 80 à 85. Le site gratuit <code>squoosh.app</code> le fait en deux clics. Vise moins de 300 Ko par photo.</li>
+    <li><b>Nomme-la</b> en minuscules, sans espace ni accent : <code>projet-detail-1.jpg</code>.</li>
+    <li><b>Floute les visages</b> des autres personnes (section 09).</li>
+    <li><b>Range-la</b> dans <code>img/</code>.</li>
+    <li><b>Référence-la</b> dans <code>index.html</code>, avec une description (<code>alt</code>) et ses dimensions réelles en pixels :</li>
+  </ol>
+<pre>&lt;figure class="sheen" data-wipe&gt;
+  &lt;img src="img/projet-detail-1.jpg" alt="<span class="k">Ce que montre la photo</span>"
+       loading="lazy" width="1200" height="900"&gt;
+&lt;/figure&gt;</pre>
+  <div class="warn"><b>Remplacer une photo existante ?</b> Donne au nouveau fichier un <b>nouveau nom</b> (par exemple <code>photo-v2.jpg</code>) et mets à jour le nom dans <code>index.html</code>. Sinon, les visiteurs peuvent continuer à voir l'ancienne version pendant un moment à cause du cache du navigateur.</div>
+  <p>Les dimensions d'une image : clic droit sur le fichier → <i>Propriétés → Détails</i>. Elles servent à réserver la place de l'image pendant le chargement.</p>
+</div>
+
+<!-- ================= FLOU ================= -->
+<div class="section">
+  <h2><span class="n">09</span>Flouter les visages des autres</h2>
+  <p>Par respect de la vie privée, <b>toute personne autre que toi</b> doit être floutée avant publication : collègues, techniciens, personnes à l'arrière-plan. Les mains et les silhouettes de dos peuvent rester. Ce n'est pas nécessaire pour toi-même.</p>
+
+  <h3>Méthode simple, dans le navigateur : Photopea</h3>
+  <ol class="steps">
+    <li>Ouvre <code>photopea.com</code> (gratuit, sans compte) et glisse ta photo dedans.</li>
+    <li>Prends l'outil <b>Sélection elliptique</b> (touche <code>M</code>) et entoure largement le visage, cheveux compris.</li>
+    <li>Menu <b>Filtre → Flou → Flou gaussien</b>, rayon <b>15 à 25 px</b> selon la taille de l'image. Le visage ne doit plus être reconnaissable.</li>
+    <li>Recommence pour chaque personne, puis <b>Fichier → Exporter sous → JPG</b>, qualité 85.</li>
+  </ol>
+
+  <h3>Méthode automatique, si Python est installé</h3>
+  <p>Ce petit script floute les zones que tu lui indiques (en pixels : gauche, haut, droite, bas). Ouvre la photo dans Paint pour lire les coordonnées en bas de la fenêtre.</p>
+<pre><span class="c"># flouter.py — usage : python flouter.py photo.jpg 12,62,115,175 205,155,255,220</span>
+import sys
+from PIL import Image, ImageDraw, ImageFilter
+src = sys.argv[1]
+im = Image.open(src).convert("RGB")
+flou = im.filter(ImageFilter.GaussianBlur(16))
+masque = Image.new("L", im.size, 0)
+d = ImageDraw.Draw(masque)
+for zone in sys.argv[2:]:
+    d.ellipse(tuple(int(v) for v in zone.split(",")), fill=255)
+masque = masque.filter(ImageFilter.GaussianBlur(4))
+Image.composite(flou, im, masque).save(src.replace(".jpg", "-floute.jpg"), quality=86)</pre>
+  <p class="foot">Installation unique : <code>pip install pillow</code>. Le script crée une copie <code>…-floute.jpg</code> et ne touche pas à l'original.</p>
+  <div class="tip"><b>Avant de publier,</b> fais défiler toutes les photos du nouveau contenu en te demandant : « y a-t-il un visage qui n'est pas le mien ? ». Pense aussi aux reflets, aux écrans et aux badges nominatifs d'autres personnes.</div>
+</div>
+
+<!-- ================= PROJET ================= -->
+<div class="section">
+  <h2><span class="n">10</span>Ajouter un projet</h2>
+  <p>Un projet demande trois ajouts : une ligne dans la liste des projets, une bande animée et une section. Le plus simple est de <b>copier un projet existant</b> qui ressemble au nouveau, puis de remplacer son contenu.</p>
+
+  <h3>1. La ligne dans la liste (repère <code>INDEX PROJETS</code>)</h3>
+<pre>&lt;li&gt;&lt;a href="<span class="k">#p-nouveau</span>" data-preview="<span class="k">img/nouveau-1.jpg</span>"&gt;
+  &lt;span class="mono"&gt;<span class="k">09</span>&lt;/span&gt;&lt;b&gt;<span class="k">Titre court du projet</span>&lt;/b&gt;
+  &lt;span class="plist__tag"&gt;<span class="k">Entreprise · 2027</span>&lt;/span&gt;
+  &lt;span class="plist__arr" aria-hidden="true"&gt;↘&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;</pre>
+  <p>Le <code>href</code> doit correspondre exactement à l'<code>id</code> de la section. <code>data-preview</code> est l'image qui suit la souris au survol.</p>
+
+  <h3>2. La section (à coller avant le repère <code>PARCOURS</code>)</h3>
+<pre>&lt;section class="project" id="<span class="k">p-nouveau</span>"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;header class="phead"&gt;
+      &lt;span class="phead__num" aria-hidden="true"&gt;<span class="k">09</span>&lt;/span&gt;
+      &lt;div class="phead__meta mono"&gt;&lt;span&gt;<span class="k">Entreprise · Ville</span>&lt;/span&gt;&lt;span&gt;<span class="k">Mois 2027</span>&lt;/span&gt;&lt;span&gt;<span class="k">Type de mission</span>&lt;/span&gt;&lt;/div&gt;
+      &lt;h3 data-words&gt;<span class="k">Ce que le projet a résolu,</span> &lt;em&gt;<span class="k">en une phrase.</span>&lt;/em&gt;&lt;/h3&gt;
+    &lt;/header&gt;
+    &lt;div class="pgrid"&gt;
+      &lt;div class="pgrid__text" data-rise&gt;
+        &lt;p class="big"&gt;<span class="k">Le problème de départ, en deux phrases.</span>&lt;/p&gt;
+        &lt;ol class="steps"&gt;
+          &lt;li&gt;&lt;span class="mono"&gt;01 · <span class="k">Analyse</span>&lt;/span&gt;&lt;p&gt;<span class="k">Ce que tu as fait.</span>&lt;/p&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;span class="mono"&gt;02 · <span class="k">Conception</span>&lt;/span&gt;&lt;p&gt;<span class="k">…</span>&lt;/p&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/div&gt;
+      &lt;div class="pgrid__visual" data-rise&gt;
+        &lt;div class="ph-hero glow"&gt;&lt;img src="<span class="k">img/nouveau-1.jpg</span>" alt="<span class="k">…</span>" width="<span class="k">…</span>" height="<span class="k">…</span>" loading="lazy"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</pre>
+  <ul>
+    <li>Variantes de fond : <code>class="project project--tint"</code> (beige) ou <code>class="project project--dark" data-light</code> (sombre).</li>
+    <li>Pour une galerie de photos, copie le bloc <code>&lt;div class="ph-gallery"&gt;</code> du projet pH.</li>
+    <li>Pour des chiffres clés, copie le bloc <code>&lt;div class="kpis"&gt;</code> du projet Pursuit.</li>
+    <li>Mets à jour le titre « Eight projects » et le compteur <code>data-count="8"</code> du profil.</li>
+  </ul>
+
+  <h3>3. La bande animée</h3>
+  <p>Copie une ligne <code>&lt;div class="band"…&gt;</code> juste au-dessus de la nouvelle section et remplace ses mots. Alterne <code>band</code> et <code>band band--rev</code> pour que le sens de défilement change d'une bande à l'autre.</p>
+</div>
+
+<!-- ================= PARCOURS / CV ================= -->
+<div class="section">
+  <h2><span class="n">11</span>Ajouter un stage, une formation, une certification</h2>
+  <h3>Un stage (repère <code>PARCOURS</code>)</h3>
+  <p>Ajoute une ligne <b>en haut</b> de la liste <code>&lt;ol class="timeline"&gt;</code>, juste après la ligne <code>timeline__rail</code>, pour garder l'ordre du plus récent au plus ancien :</p>
+<pre>&lt;li&gt;&lt;time class="mono"&gt;<span class="k">Feb. 2027</span>&lt;/time&gt;&lt;div&gt;
+  &lt;h4&gt;<span class="k">Entreprise</span> &lt;span&gt;<span class="k">Ville</span>&lt;/span&gt;&lt;/h4&gt;
+  &lt;p&gt;<span class="k">Mission en une phrase.</span>&lt;/p&gt;
+  &lt;p class="tags"&gt;&lt;span&gt;<span class="k">Mot-clé</span>&lt;/span&gt;&lt;span&gt;<span class="k">Mot-clé</span>&lt;/span&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;/li&gt;</pre>
+  <p>Pense à mettre à jour le compteur de stages (<code>data-count="7"</code> dans le profil), le titre « Seven internships » et la liste du panneau CV.</p>
+
+  <h3>Une formation</h3>
+  <p>Dans <code>&lt;ul class="edu"&gt;</code> : <code>&lt;li data-rise&gt;&lt;time class="mono"&gt;2027&lt;/time&gt;&lt;b&gt;Diplôme&lt;/b&gt;&lt;span&gt;École&lt;/span&gt;&lt;/li&gt;</code></p>
+
+  <h3>Une certification (repère <code>COMPETENCES</code>)</h3>
+<pre>&lt;div class="badge" data-rise&gt;&lt;span class="mono"&gt;<span class="k">Mar. 2027</span>&lt;/span&gt;&lt;b&gt;<span class="k">Nom de la certification</span>&lt;/b&gt;&lt;small&gt;<span class="k">Organisme</span>&lt;/small&gt;&lt;/div&gt;</pre>
+  <p>Pour une certification importante, ajoute <code>badge--gold glow</code> à la classe : la carte devient sombre avec un reflet et une bordure lumineuse.</p>
+
+  <h3>Une compétence</h3>
+  <p>Copie un bloc <code>&lt;div class="skill" data-rise&gt;…&lt;/div&gt;</code> et change le titre <code>&lt;h4&gt;</code> et le texte. Pour un outil de plus en CAO, ajoute un <code>&lt;li&gt;</code> dans <code>&lt;ul class="chips"&gt;</code>.</p>
+
+  <h2 style="margin-top:14pt"><span class="n">12</span>Mettre à jour le CV et les coordonnées</h2>
+  <ul>
+    <li><b>Le PDF :</b> remplace <code>Arij-Fradj-CV.pdf</code> par ta nouvelle version, <b>sous le même nom</b>. Tous les boutons pointent vers ce fichier.</li>
+    <li><b>Le panneau CV animé</b> (repère <code>CV OVERLAY</code>) est un résumé écrit à la main : mets à jour ses listes (expériences, formation, certifications, compétences) en même temps que le PDF.</li>
+    <li><b>L'e-mail</b> apparaît à plusieurs endroits. Dans VS Code, <code>Ctrl + Maj + H</code> (rechercher et remplacer dans tout le projet) remplace toutes les occurrences d'un coup.</li>
+    <li><b>LinkedIn</b> : cherche <code>linkedin.com/in/</code> dans <code>index.html</code>.</li>
+  </ul>
+</div>
+
+<!-- ================= CHIFFRES / LOGO / VERIF ================= -->
+<div class="section">
+  <h2><span class="n">13</span>Les chiffres, le logo et l'image de partage</h2>
+  <h3>Les compteurs animés</h3>
+  <p>Un chiffre qui défile est écrit <code>&lt;span data-count="7"&gt;7&lt;/span&gt;</code>. Change <b>les deux</b> valeurs (l'attribut et le texte). Pour un nombre décimal, ajoute <code>data-dec="1"</code> et écris-le avec un point : <code>data-count="9.2"</code>.</p>
+  <h3>Le logo et l'icône d'onglet</h3>
+  <p><code>logo.svg</code> et <code>favicon.svg</code> sont identiques. Le logo de l'intro est dessiné directement dans <code>index.html</code> (repère <code>INTRO / LOGO</code>) pour pouvoir être animé trait par trait.</p>
+  <h3>L'image de partage (<code>og.jpg</code>)</h3>
+  <p>C'est l'aperçu qui s'affiche sur WhatsApp, LinkedIn ou Messenger. Pour la changer, remplace <code>og.jpg</code> par une image de <b>1200 × 630 px</b>. Les réseaux gardent l'ancienne en mémoire : sur LinkedIn, colle ton lien dans <b>Post Inspector</b> (<code>linkedin.com/post-inspector</code>) pour forcer la mise à jour.</p>
+  <div class="warn"><b>Si l'adresse du site change</b> (nouveau projet Vercel ou nom de domaine), mets à jour l'adresse écrite en dur dans les balises <code>og:url</code>, <code>og:image</code> et <code>twitter:image</code>, en haut de <code>index.html</code>.</div>
+
+  <h2 style="margin-top:14pt"><span class="n">14</span>Vérifier avant de publier</h2>
+  <ul>
+    <li>☐ L'aperçu local s'affiche sans zone blanche ni texte qui déborde.</li>
+    <li>☐ Les nouvelles photos apparaissent (pas d'icône d'image cassée).</li>
+    <li>☐ Les visages des autres personnes sont floutés.</li>
+    <li>☐ Les liens du menu mènent à la bonne section ; « My CV » ouvre le panneau.</li>
+    <li>☐ <b>Vue téléphone</b> : dans Chrome, <code>F12</code> puis l'icône téléphone (<code>Ctrl + Maj + M</code>) ; essaie 390 px de large.</li>
+    <li>☐ Console sans erreur rouge (<code>F12 → Console</code>).</li>
+    <li>☐ Orthographe anglaise relue (un correcteur comme LanguageTool aide).</li>
+  </ul>
+</div>
+
+<!-- ================= PUBLIER ================= -->
+<div class="section">
+  <h2><span class="n">15</span>Publier en ligne</h2>
+  <h3>Option A, recommandée : GitHub + Vercel automatique</h3>
+  <p><b>Réglage unique.</b> Sur <code>vercel.com</code>, connecte-toi avec GitHub, clique sur <b>Add New → Project</b>, choisis le dépôt du portfolio. Laisse <i>Framework Preset : Other</i>, sans commande de build ni dossier de sortie, puis <b>Deploy</b>.</p>
+  <p><b>Ensuite, à chaque mise à jour</b>, trois commandes suffisent :</p>
+<pre>git add -A
+git commit -m "<span class="k">Ajout du stage chez X</span>"
+git push</pre>
+  <p>Vercel détecte l'envoi et remet le site en ligne en une minute environ. L'onglet <b>Deployments</b> de Vercel montre l'avancement ; un point vert signifie que c'est en ligne.</p>
+
+  <h3>Option B : publier directement depuis l'ordinateur</h3>
+<pre>npx vercel login      <span class="c"># une seule fois</span>
+npx vercel --prod     <span class="c"># publie le dossier courant</span></pre>
+
+  <h3>Être propriétaire du site</h3>
+  <p>Le site a été mis en ligne la première fois depuis un autre compte Vercel, à l'adresse <code>arij-fradj-portfolio.vercel.app</code>. Pour en avoir le contrôle complet :</p>
+  <ol class="steps">
+    <li>Récupère le dépôt GitHub sur ton compte (transfert ou copie).</li>
+    <li>Importe-le dans <b>ton</b> compte Vercel (Option A).</li>
+    <li>Choisis le nom du projet dans <i>Settings → General</i> : il donne l'adresse <code>&lt;nom&gt;.vercel.app</code>. Si tu veux garder exactement <code>arij-fradj-portfolio</code>, l'ancien projet doit d'abord être supprimé de l'autre compte pour libérer le nom.</li>
+    <li>Optionnel : un nom de domaine à toi (par exemple <code>arijfradj.com</code>, environ 10 € par an) dans <i>Settings → Domains</i>.</li>
+  </ol>
+  <div class="tip"><b>Sécurité.</b> Active la double authentification sur GitHub et sur Vercel (<i>Settings → Authentication</i>).</div>
+</div>
+
+<!-- ================= DEPANNAGE ================= -->
+<div class="section">
+  <h2><span class="n">16</span>Dépannage</h2>
+  <table>
+    <tr><th>Symptôme</th><th>Cause probable et solution</th></tr>
+    <tr><td>La page en ligne n'a pas changé</td><td>Le navigateur montre une ancienne version : <code>Ctrl + Maj + R</code>. Vérifie aussi dans Vercel → <i>Deployments</i> que le dernier déploiement est vert.</td></tr>
+    <tr><td>Une photo ne s'affiche pas</td><td>Le nom dans <code>index.html</code> ne correspond pas exactement au fichier (majuscules, extension <code>.jpg</code>/<code>.jpeg</code>, accent).</td></tr>
+    <tr><td>Une section apparaît vide ou invisible</td><td>Une balise a été supprimée ou mal fermée. Dans VS Code, une balise sans partenaire est soulignée ; compare avec la version précédente.</td></tr>
+    <tr><td>Le site reste bloqué sur le logo</td><td>Une erreur dans <code>main.js</code>. L'intro se ferme de toute façon après 6 secondes ; ouvre la console (<code>F12</code>) pour voir l'erreur.</td></tr>
+    <tr><td>Mauvaise couleur ou mise en page cassée</td><td>Une règle de <code>styles.css</code> a été modifiée. Reviens en arrière sur ce fichier (ci-dessous).</td></tr>
+    <tr><td><code>git push</code> refusé</td><td>Quelqu'un a modifié le dépôt entre-temps : fais <code>git pull</code>, puis recommence le <code>push</code>.</td></tr>
+  </table>
+
+  <h3>Revenir en arrière avec Git</h3>
+<pre><span class="c"># annuler les modifications non enregistrées d'un fichier</span>
+git restore index.html
+
+<span class="c"># voir l'historique des versions</span>
+git log --oneline
+
+<span class="c"># annuler proprement une version déjà publiée (crée une version inverse)</span>
+git revert <span class="k">&lt;identifiant-de-la-version&gt;</span>
+git push</pre>
+  <p>Dans Vercel, <i>Deployments → ⋯ → Promote to Production</i> remet instantanément en ligne une version précédente, le temps de corriger.</p>
+
+  <div class="tip" style="margin-top:14pt"><b>Mémo express.</b> <code>git pull</code> → modifier → <code>npx serve .</code> pour vérifier → <code>git add -A</code> → <code>git commit -m "…"</code> → <code>git push</code> → contrôle sur le site en ligne.</div>
+</div>
+
+</body>
+</html>
