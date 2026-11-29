@@ -1,5 +1,5 @@
 # Portfolio — Arij Fradj
-
+projet pour amie
 Site statique (HTML, CSS, JS, sans build). Aperçu local :
 
     python -m http.server 8790
