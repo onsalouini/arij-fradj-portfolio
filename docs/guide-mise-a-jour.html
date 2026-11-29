@@ -120,10 +120,10 @@ git config --global user.email "fradj.arij@gmail.com"</pre>
   <h2><span class="n">03</span>Récupérer le projet (cloner)</h2>
   <p>Le projet est stocké dans un dépôt GitHub. « Cloner », c'est en télécharger une copie de travail reliée à ce dépôt.</p>
   <ol class="steps">
-    <li>Le dépôt est <b>privé</b> : <code>github.com/onsalouini/arij-fradj-portfolio</code>. Accepte d'abord l'invitation reçue par e-mail (ou sur <code>github.com/notifications</code>).</li>
+    <li>Le dépôt est <code>github.com/onsalouini/arij-fradj-portfolio</code>. Pour pouvoir y <b>envoyer</b> tes modifications, accepte d'abord l'invitation de collaboratrice reçue par e-mail (ou sur <code>github.com/notifications</code>).</li>
     <li>Dans un terminal, place-toi dans le dossier où ranger le projet, puis clone-le :</li>
   </ol>
-<pre><span class="c"># dépôt privé : il faut y avoir été invitée (voir encadré ci-dessous)</span>
+<pre><span class="c"># dépôt public : tout le monde peut cloner, seules les collaboratrices peuvent pousser</span>
 cd Desktop
 git clone https://github.com/onsalouini/arij-fradj-portfolio.git
 cd arij-fradj-portfolio
@@ -339,15 +339,17 @@ Image.composite(flou, im, masque).save(src.replace(".jpg", "-floute.jpg"), quali
 <!-- ================= PUBLIER ================= -->
 <div class="section">
   <h2><span class="n">15</span>Publier en ligne</h2>
-  <h3>Option A, recommandée : GitHub + Vercel automatique</h3>
-  <p><b>Réglage unique.</b> Sur <code>vercel.com</code>, connecte-toi avec GitHub, clique sur <b>Add New → Project</b>, choisis le dépôt du portfolio. Laisse <i>Framework Preset : Other</i>, sans commande de build ni dossier de sortie, puis <b>Deploy</b>.</p>
-  <p><b>Ensuite, à chaque mise à jour</b>, trois commandes suffisent :</p>
+  <h3>La publication est automatique : il suffit de pousser</h3>
+  <p>Le dépôt GitHub est relié au projet Vercel. Chaque <code>push</code> sur la branche <code>main</code> remet le site en ligne tout seul, en une minute environ. Tu n'as rien à régler sur Vercel.</p>
+  <p><b>À chaque mise à jour</b>, trois commandes :</p>
 <pre>git add -A
 git commit -m "<span class="k">Ajout du stage chez X</span>"
 git push</pre>
-  <p>Vercel détecte l'envoi et remet le site en ligne en une minute environ. L'onglet <b>Deployments</b> de Vercel montre l'avancement ; un point vert signifie que c'est en ligne.</p>
+  <p>Pour suivre la publication, ouvre le dépôt sur GitHub : à côté du dernier commit, un <b>rond orange</b> signifie « en cours », une <b>coche verte</b> « en ligne », une <b>croix rouge</b> « échec » (clique dessus pour lire le message).</p>
+  <div class="warn"><b>Le dépôt est public.</b> Tout le monde peut lire son contenu et son historique. N'y mets jamais de mot de passe, de document confidentiel ni de photo non floutée : même supprimé ensuite, un fichier reste visible dans l'historique.</div>
 
-  <h3>Option B : publier directement depuis l'ordinateur</h3>
+  <h3>Secours : publier depuis l'ordinateur</h3>
+  <p>Seulement pour la personne qui gère le compte Vercel :</p>
 <pre>npx vercel login      <span class="c"># une seule fois</span>
 npx vercel --prod     <span class="c"># publie le dossier courant</span></pre>
 
