@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signature e-mail — Arij Fradj</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  body{margin:0;background:#F3F0E8;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#131518}
+  .wrap{max-width:720px;margin:0 auto;padding:40px 20px}
+  h1{font-size:22px;margin:0 0 6px}
+  .help{color:#4B4F55;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #ddd8cc;border-radius:14px;padding:28px}
+  .steps{margin:24px 0 0;padding-left:20px;color:#4B4F55}
+  .steps li{margin-bottom:6px}
+  button{margin-top:18px;padding:12px 20px;border-radius:999px;border:0;background:#131518;color:#fff;font-size:15px;cursor:pointer}
+  button:hover{background:#C2461A}
+  .ok{margin-left:12px;color:#227A3B;font-weight:600;opacity:0;transition:opacity .3s}
+  .ok.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Signature e-mail</h1>
+  <p class="help">Clique sur « Copier la signature », puis colle-la dans les paramètres de signature de Gmail. Le logo et les liens restent cliquables.</p>
+
+  <div class="card">
+    <!-- SIGNATURE : tout ce qui est dans #sig est copié -->
+    <div id="sig">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+        <tr>
+          <td style="padding:0 14px 0 0;vertical-align:middle;">
+            <a href="https://arij-fradj-portfolio.vercel.app" target="_blank" style="text-decoration:none;">
+              <img src="https://arij-fradj-portfolio.vercel.app/img/logo-email.png" width="64" height="64" alt="AF — Portfolio Arij Fradj" style="display:block;border:0;width:64px;height:64px;">
+            </a>
+          </td>
+          <td style="padding:0 0 0 14px;border-left:2px solid #F08A5D;vertical-align:middle;">
+            <div style="font-size:16px;font-weight:bold;color:#131518;line-height:1.3;">Arij Fradj</div>
+            <div style="font-size:13px;color:#4B4F55;line-height:1.5;">Mechanical Engineering Student · ENIM</div>
+            <div style="font-size:13px;line-height:1.6;">
+              <a href="https://arij-fradj-portfolio.vercel.app" target="_blank" style="color:#C2461A;text-decoration:none;font-weight:bold;">Portfolio</a>
+              <span style="color:#B5B0A5;">&nbsp;·&nbsp;</span>
+              <a href="https://www.linkedin.com/in/arij-fraj-407459267" target="_blank" style="color:#C2461A;text-decoration:none;">LinkedIn</a>
+              <span style="color:#B5B0A5;">&nbsp;·&nbsp;</span>
+              <a href="mailto:fradj.arij@gmail.com" style="color:#C2461A;text-decoration:none;">fradj.arij@gmail.com</a>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <!-- FIN SIGNATURE -->
+
+    <button type="button" id="copy">Copier la signature</button><span class="ok" id="ok">Copiée ✓</span>
+  </div>
+
+  <ol class="steps">
+    <li>Clique sur <b>Copier la signature</b>.</li>
+    <li>Dans Gmail : roue dentée → <b>Voir tous les paramètres</b> → onglet <b>Général</b> → <b>Signature</b> → <b>Créer</b>.</li>
+    <li>Clique dans la zone de texte et colle avec <b>Ctrl + V</b>.</li>
+    <li>Choisis cette signature pour les nouveaux e-mails et les réponses, puis <b>Enregistrer les modifications</b> tout en bas.</li>
+  </ol>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const el = document.getElementById('sig');
+  const html = el.innerHTML;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([el.innerText], { type: 'text/plain' })
+    })]);
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    document.execCommand('copy'); s.removeAllRanges();
+  }
+  const ok = document.getElementById('ok'); ok.classList.add('on'); setTimeout(() => ok.classList.remove('on'), 2000);
+});
+</script>
+</body>
+</html>
